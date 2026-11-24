@@ -38,3 +38,8 @@ out/
 
 ### 환경 변수 ###
 .env
+.env.*
+!.env.example
+
+### AWS 키 페어 ###
+*.pem
