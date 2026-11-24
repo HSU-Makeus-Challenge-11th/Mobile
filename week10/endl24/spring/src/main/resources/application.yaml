@@ -1,21 +1,17 @@
+# 모든 환경이 함께 쓰는 설정입니다.
+# 환경마다 달라지는 DB 주소, 스키마 정책, 로그는 application-local.yaml / application-prod.yaml에 둡니다.
 spring:
-  config:
-    import: optional:file:.env[.properties]
-
   application:
     name: "umc-movie"
 
+  profiles:
+    default: local # SPRING_PROFILES_ACTIVE를 주지 않으면 local 프로필로 실행합니다
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: ${DB_URL}
-    username: ${DB_USER}
-    password: ${DB_PW}
 
   jpa:
-    hibernate:
-      ddl-auto: validate
     open-in-view: false
-    show-sql: true
 
 jwt:
   secret: ${JWT_SECRET} # 서명에 쓸 비밀키. 코드에 직접 쓰지 않습니다
