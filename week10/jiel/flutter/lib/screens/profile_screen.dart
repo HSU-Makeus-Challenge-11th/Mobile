@@ -8,6 +8,7 @@ import '../view_models/auth_view_model.dart';
 import '../view_models/my_ratings_view_model.dart';
 import '../widgets/stat_item.dart';
 import '../widgets/top_app_bar.dart';
+import 'about_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -19,6 +20,13 @@ class ProfileScreen extends StatelessWidget {
       appBar: TopAppBar(
         title: '내 프로필',
         actions: [
+          // 10주차: 앱 정보(ⓘ) 진입점. 로그아웃 버튼 왼쪽에 둔다.
+          IconButton(
+            tooltip: '앱 정보',
+            color: AppColors.primary500,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           // 토큰과 member를 지우고 signedOut으로 바꾸면 Router가 /login으로 보낸다.
           TextButton.icon(
             onPressed: () => context.read<AuthViewModel>().logout(),
