@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>MovieLog 회원가입 · 로그인 · 인증</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:#f7f8fb;color:#17212f;margin:0;padding:28px;max-width:1500px}h1{font-size:26px;margin:0 0 6px}.sub{color:#52606d;margin-bottom:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:white;border:1px solid #dfe4ea;border-radius:12px;padding:18px;box-shadow:0 2px 8px #0001}.card h2{font-size:18px;margin:0 0 12px}.status{display:inline-block;background:#ddf5e6;color:#0d773f;border-radius:5px;padding:3px 7px}pre{white-space:pre-wrap;word-break:break-word;font:12px/1.4 Menlo,Consolas,monospace;background:#f3f5f7;padding:12px;border-radius:8px;margin:0}.note{font-size:13px;color:#5e6b77;margin-top:18px}</style><body><h1>MovieLog 회원가입 · 로그인 · 인증</h1><div class="sub">실제 외부 HTTP 요청 응답 · API: http://43.202.45.118:8080 · 2026-11-30</div><div class="grid"><section class="card"><h2>회원가입 <span class="status">HTTP 201</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON201&quot;,
+  &quot;message&quot;: &quot;회원가입에 성공했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;memberId&quot;: 2,
+    &quot;email&quot;: &quot;wk10-d0a2c347@example.com&quot;,
+    &quot;nickname&quot;: &quot;wk10d0a2c347&quot;
+  }
+}</pre></section><section class="card"><h2>로그인 <span class="status">HTTP 200</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON200&quot;,
+  &quot;message&quot;: &quot;로그인에 성공했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;nickname&quot;: &quot;wk10d0a2c347&quot;,
+    &quot;accessToken&quot;: &quot;***REDACTED***&quot;
+  }
+}</pre></section><section class="card"><h2>토큰 없는 내 정보 <span class="status">HTTP 401</span></h2><pre>{
+  &quot;isSuccess&quot;: false,
+  &quot;code&quot;: &quot;AUTH401_2&quot;,
+  &quot;message&quot;: &quot;로그인이 필요한 요청입니다.&quot;,
+  &quot;result&quot;: null
+}</pre></section><section class="card"><h2>토큰 있는 내 정보 <span class="status">HTTP 200</span></h2><pre>{
+  &quot;isSuccess&quot;: true,
+  &quot;code&quot;: &quot;COMMON200&quot;,
+  &quot;message&quot;: &quot;내 정보 조회에 성공했습니다.&quot;,
+  &quot;result&quot;: {
+    &quot;email&quot;: &quot;wk10-d0a2c347@example.com&quot;,
+    &quot;nickname&quot;: &quot;wk10d0a2c347&quot;,
+    &quot;createdAt&quot;: &quot;2026-11-30T03:53:32&quot;
+  }
+}</pre></section></div><p class="note">일회용 과제 계정 사용. 로그인 토큰은 ***REDACTED*** 처리했고 비밀번호는 표시하지 않았습니다.</p></body></html>

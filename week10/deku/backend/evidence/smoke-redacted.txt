@@ -1,0 +1,37 @@
+MovieLog external HTTP smoke — 2026-11-30T12:53:32+09:00
+API address: http://43.202.45.118:8080
+
+회원가입: POST /members → HTTP 201
+{"isSuccess": true, "code": "COMMON201", "message": "회원가입에 성공했습니다.", "result": {"memberId": 2, "email": "wk10-d0a2c347@example.com", "nickname": "wk10d0a2c347"}}
+
+로그인: POST /auth/login → HTTP 200
+{"isSuccess": true, "code": "COMMON200", "message": "로그인에 성공했습니다.", "result": {"nickname": "wk10d0a2c347", "accessToken": "***REDACTED***"}}
+
+토큰 없는 내 정보: GET /members/me → HTTP 401
+{"isSuccess": false, "code": "AUTH401_2", "message": "로그인이 필요한 요청입니다.", "result": null}
+
+토큰 있는 내 정보: GET /members/me → HTTP 200
+{"isSuccess": true, "code": "COMMON200", "message": "내 정보 조회에 성공했습니다.", "result": {"email": "wk10-d0a2c347@example.com", "nickname": "wk10d0a2c347", "createdAt": "2026-11-30T03:53:32"}}
+
+빈 즐겨찾기: GET /favorites → HTTP 200
+{"isSuccess": true, "code": "COMMON200", "message": "즐겨찾기 목록을 조회했습니다.", "result": []}
+
+평점 등록: POST /ratings → HTTP 201
+{"isSuccess": true, "code": "COMMON201", "message": "평점 등록에 성공했습니다.", "result": {"ratingId": 2, "movieId": 550, "score": 4, "comment": "week10 deployment smoke", "createdAt": "2026-11-30T03:53:32.413695", "updatedAt": "2026-11-30T03:53:32.413736"}}
+
+회원 평점 조회: GET /members/2/ratings → HTTP 200
+{"isSuccess": true, "code": "COMMON200", "message": "평점 목록 조회에 성공했습니다.", "result": [{"ratingId": 2, "movieId": 550, "score": 4, "comment": "week10 deployment smoke", "createdAt": "2026-11-30T03:53:32", "updatedAt": "2026-11-30T03:53:32"}]}
+
+즐겨찾기 등록: POST /favorites → HTTP 201
+{"isSuccess": true, "code": "COMMON201", "message": "즐겨찾기를 등록했습니다.", "result": {"favoriteId": 2, "movieId": 550, "createdAt": "2026-11-30T03:53:32.532966"}}
+
+즐겨찾기 여부: GET /favorites/550 → HTTP 200
+{"isSuccess": true, "code": "COMMON200", "message": "즐겨찾기 여부를 조회했습니다.", "result": {"isFavorite": true}}
+
+즐겨찾기 목록: GET /favorites → HTTP 200
+{"isSuccess": true, "code": "COMMON200", "message": "즐겨찾기 목록을 조회했습니다.", "result": [{"favoriteId": 2, "movieId": 550, "createdAt": "2026-11-30T03:53:33"}]}
+
+즐겨찾기 중복: POST /favorites → HTTP 409
+{"isSuccess": false, "code": "FAVORITE409_1", "message": "이미 즐겨찾기한 영화입니다.", "result": null}
+
+CORS preflight: OPTIONS /members → HTTP 200, Access-Control-Allow-Origin: http://localhost:5173
