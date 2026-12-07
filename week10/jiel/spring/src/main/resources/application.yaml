@@ -1,10 +1,11 @@
+# 10주차: 환경과 상관없이 같은 공통 설정만 둡니다.
+# DB 주소처럼 환경마다 달라지는 값은 application-local.yaml / application-prod.yaml로 나눴습니다.
 spring:
+  profiles:
+    # SPRING_PROFILES_ACTIVE를 주지 않으면 로컬 설정으로 실행합니다. (EC2에서는 prod)
+    default: local
   config:
     import: optional:file:.env[.properties]
-  datasource:
-    url: jdbc:mysql://localhost:3306/movie_db
-    username: root
-    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -13,3 +14,8 @@ spring:
 jwt:
   secret: ${JWT_SECRET} # 서명에 쓸 비밀키. 코드에 직접 쓰지 않습니다
   access-expiration: ${JWT_ACCESS_EXPIRATION} # 토큰 유효시간(초)
+
+# 10주차: CORS 허용 Origin. 운영에서는 FRONTEND_ORIGIN 환경변수로 실제 프론트 주소를 넘깁니다.
+# 로컬 주소도 계속 쓰려면 쉼표로 함께 적어요. 예) http://localhost:5173,https://front.example.com
+cors:
+  allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
