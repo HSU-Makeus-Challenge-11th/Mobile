@@ -14,3 +14,6 @@ spring:
     hibernate:
       ddl-auto: validate # 운영 데이터는 앱 시작 시 자동으로 바꾸지 않습니다
     show-sql: false # 운영 로그에 SQL을 남기지 않습니다
+
+cors:
+  allowed-origin: ${FRONTEND_ORIGIN} # 배포한 프론트 주소. 기본값이 없어서 빠뜨리면 서버가 시작되지 않습니다

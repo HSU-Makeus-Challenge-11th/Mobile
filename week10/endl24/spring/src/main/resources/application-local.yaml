@@ -12,3 +12,6 @@ spring:
     hibernate:
       ddl-auto: validate # 2주차 schema.sql로 만든 테이블과 엔티티가 맞는지 검사만 합니다
     show-sql: true # 개발 중에는 실행되는 SQL을 콘솔에서 봅니다
+
+cors:
+  allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173} # 따로 주지 않으면 로컬 프론트 개발 서버 주소를 씁니다

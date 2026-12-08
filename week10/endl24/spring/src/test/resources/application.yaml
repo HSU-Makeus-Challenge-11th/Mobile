@@ -13,3 +13,6 @@ spring:
 jwt:
   secret: test-secret-for-context-loading-only
   access-expiration: 3600
+
+cors:
+  allowed-origin: http://localhost:5173
